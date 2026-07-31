@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+web/.next/
+web/out/
+web/build/
+web/next-env.d.ts
+
+# java / maven
+api/target/
+api/data/
+api/.mvn/wrapper/maven-wrapper.jar
+*.class
+
+# env
+.env
+.env*.local
+!.env.example
+
+# vercel
+.vercel
+
+# editors / os
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+yarn-error.log*

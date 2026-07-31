@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   KİRAMİ CRM — Design tokens
+   Inspired by Linear / Vercel / Stripe: high-contrast type, quiet
+   surfaces, borders instead of shadows, one confident accent.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-subtle: #fbfbfc;
+  --bg-elevated: #ffffff;
+  --bg-hover: #f4f4f6;
+  --bg-active: #ededf1;
+  --bg-inset: #f7f7f9;
+
+  --border: #e8e8ed;
+  --border-strong: #d8d8e0;
+
+  --fg: #0b0b0f;
+  --fg-muted: #6f6f7b;
+  --fg-subtle: #9a9aa6;
+  --fg-onaccent: #ffffff;
+
+  --accent: #5b5bd6;
+  --accent-hover: #4f4fc4;
+  --accent-subtle: #eeeefb;
+  --accent-border: #d7d7f7;
+
+  --success: #16a34a;
+  --success-subtle: #e9f7ee;
+  --warning: #b45309;
+  --warning-subtle: #fdf3e3;
+  --danger: #dc2626;
+  --danger-subtle: #fdecec;
+  --info: #2563eb;
+  --info-subtle: #eaf1fe;
+
+  /* Charts — validated against the #ffffff chart surface with the dataviz
+     validator (lightness band, chroma floor, CVD + normal-vision separation,
+     contrast). Do not hand-tweak these without re-running it. */
+  --chart-1: #5b5bd6;
+  --chart-2: #eb6834;
+  --ordinal-1: #adadec;
+  --ordinal-2: #8d8de1;
+  --ordinal-3: #6c6cd7;
+  --ordinal-4: #4f4fc9;
+  --ordinal-5: #353596;
+  --chart-grid: #ececf1;
+  --chart-axis: #8f8f9b;
+
+  --ring: color-mix(in oklab, var(--accent) 45%, transparent);
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-pop: 0 10px 34px -12px rgb(9 9 16 / 0.22), 0 2px 8px -4px rgb(9 9 16 / 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #08080a;
+  --bg-subtle: #0b0b0e;
+  --bg-elevated: #121216;
+  --bg-hover: #1a1a20;
+  --bg-active: #222229;
+  --bg-inset: #101014;
+
+  --border: #1e1e25;
+  --border-strong: #2d2d37;
+
+  --fg: #ededf0;
+  --fg-muted: #8b8b96;
+  --fg-subtle: #61616c;
+  --fg-onaccent: #ffffff;
+
+  --accent: #7b7bf0;
+  --accent-hover: #8d8df4;
+  --accent-subtle: #1a1a2e;
+  --accent-border: #2e2e56;
+
+  --success: #4ade80;
+  --success-subtle: #10241a;
+  --warning: #fbbf24;
+  --warning-subtle: #2a1f0d;
+  --danger: #f87171;
+  --danger-subtle: #2a1215;
+  --info: #60a5fa;
+  --info-subtle: #101c2f;
+
+  /* Dark steps are chosen for the #121216 surface and validated as their own
+     set — not an automatic flip of the light values. */
+  --chart-1: #7b7bf0;
+  --chart-2: #d95926;
+  --ordinal-1: #4a4a9c;
+  --ordinal-2: #5b5bc2;
+  --ordinal-3: #7070e0;
+  --ordinal-4: #8a8af4;
+  --ordinal-5: #aaaaf8;
+  --chart-grid: #23232b;
+  --chart-axis: #7d7d88;
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 16px 44px -14px rgb(0 0 0 / 0.7), 0 2px 10px -4px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-active: var(--bg-active);
+  --color-bg-inset: var(--bg-inset);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-onaccent: var(--fg-onaccent);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-card: 12px;
+
+  --animate-fade-in: fade-in 0.16s ease-out;
+  --animate-slide-up: slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-scale-in: scale-in 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* Quiet, Linear-style scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-subtle);
+  background-clip: content-box;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+body.dnd-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
